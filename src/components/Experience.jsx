@@ -2,115 +2,141 @@ export default function Experience({ id }) {
   const jobs = [
     {
       company: "Nkgwete IT Solutions",
-      position: "Field Service Engineer Intern & Service Desk Support",
-      dates: "2026 – Present",
-      description:
-        "Providing onsite IT support services at Komati Eskom Power Station while assisting users through service desk operations.",
-      tasks: [
-        "Provide first-line and second-line technical support to end users.",
-        "Diagnose and resolve hardware, software, printer, and network-related issues.",
-        "Install, configure, and maintain desktops, laptops, and peripheral devices.",
-        "Support Microsoft 365 applications and user account management.",
-        "Log, track, and resolve incidents through service desk procedures.",
-        "Conduct preventative maintenance and equipment health checks.",
-        "Assist with workstation deployments, upgrades, and replacements.",
-        "Ensure compliance with Eskom and organizational IT standards.",
-        "Perform troubleshooting for connectivity, email, and system access issues.",
-        "Deliver professional customer support while maintaining SLA targets."
-      ]
+      role: "Field Service Engineer Intern & Service Desk Support",
+      period: "2026 - Present",
+      color: "from-blue-500 to-cyan-500",
+      responsibilities: [
+        "Provide onsite IT support at Komati Eskom Power Station.",
+        "Troubleshoot hardware, software, printer and network issues.",
+        "Manage incidents and requests through Service Desk procedures.",
+        "Install, configure and maintain end-user devices.",
+        "Support Microsoft 365 applications and user accounts.",
+        "Ensure systems comply with IT security and operational standards.",
+      ],
     },
     {
       company: "Naume Tech",
-      position: "Software Developer",
-      dates: "2025 – Present",
-      description:
-        "Developing modern web applications and backend services while contributing to full-stack software projects.",
-      tasks: [
-        "Develop and maintain web applications using React, ASP.NET, and Node.js.",
-        "Design and implement RESTful APIs for frontend and backend integration.",
-        "Work with SQL and PostgreSQL databases for data storage and management.",
-        "Collaborate with development teams using Git and version control workflows.",
-        "Implement authentication, authorization, and security best practices.",
-        "Debug, test, and optimize application performance.",
-        "Participate in code reviews and agile development processes.",
-        "Contribute to software deployments and production support.",
-        "Assist with data analysis, reporting, and business process automation.",
-        "Provide technical solutions to project challenges and client requirements."
-      ]
+      role: "Software Developer",
+      period: "2025 - Present",
+      color: "from-purple-500 to-pink-500",
+      responsibilities: [
+        "Develop web applications using React, ASP.NET and Node.js.",
+        "Create and maintain APIs and database integrations.",
+        "Collaborate using Git and Agile workflows.",
+        "Optimize application performance and scalability.",
+        "Participate in code reviews and testing processes.",
+        "Implement secure authentication and authorization systems.",
+      ],
     },
     {
       company: "TEMS 911 EMS",
-      position: "IT Support / IT Administration Intern",
-      dates: "2024 – 2025",
-      description:
-        "Provided technical support and assisted in maintaining IT systems and infrastructure.",
-      tasks: [
-        "Provided first-line support for hardware, software, and connectivity issues.",
-        "Assisted with computer setup, configuration, and troubleshooting.",
-        "Monitored system performance and reported potential issues.",
-        "Maintained user accounts, permissions, and access controls.",
-        "Supported shared drives and collaboration platforms.",
-        "Helped implement cybersecurity and data protection measures.",
-        "Resolved user technical issues and documented solutions.",
-        "Assisted with software installations and updates."
-      ]
-    }
+      role: "IT Support Intern",
+      period: "2024 - 2025",
+      color: "from-green-500 to-emerald-500",
+      responsibilities: [
+        "Provided first-line technical support.",
+        "Maintained user accounts and permissions.",
+        "Resolved hardware and software issues.",
+        "Supported collaboration and shared-drive platforms.",
+        "Assisted with cybersecurity compliance initiatives.",
+        "Configured and deployed computer systems.",
+      ],
+    },
   ];
 
   return (
     <section
       id={id}
-      className="min-h-screen bg-gradient-to-b from-black via-zinc-950 to-black text-white py-24 px-6"
+      className="relative py-24 px-6 bg-black text-white overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-center text-4xl sm:text-5xl md:text-7xl font-bold mb-6">
-          Work Experience
-        </h2>
+      {/* Background Effects */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-500/10 blur-[150px]" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/10 blur-[150px]" />
 
-        <p className="text-center text-zinc-400 max-w-2xl mx-auto mb-16">
-          My professional journey across IT support, field services,
-          service desk operations, and full-stack software development.
-        </p>
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Header */}
+        <div className="text-center mb-20">
+          <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm uppercase tracking-widest">
+            Career Journey
+          </span>
 
-        <div className="relative border-l border-zinc-700 ml-4">
+          <h2 className="mt-6 text-5xl md:text-7xl font-bold">
+            Professional
+            <span className="block text-transparent bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text">
+              Experience
+            </span>
+          </h2>
+
+          <p className="max-w-3xl mx-auto mt-6 text-zinc-400 text-lg">
+            Building expertise across IT support, service desk operations,
+            field engineering, and software development.
+          </p>
+        </div>
+
+        {/* Timeline */}
+        <div className="relative">
+          <div className="absolute left-1/2 top-0 h-full w-[2px] bg-gradient-to-b from-blue-500 via-purple-500 to-cyan-500 hidden lg:block" />
+
           {jobs.map((job, index) => (
-            <div key={index} className="mb-16 ml-8 relative">
-              {/* Timeline Dot */}
-              <div className="absolute -left-[43px] top-2 w-5 h-5 rounded-full bg-blue-500 border-4 border-black"></div>
+            <div
+              key={index}
+              className={`relative flex items-center mb-24 ${
+                index % 2 === 0
+                  ? "lg:flex-row"
+                  : "lg:flex-row-reverse"
+              } flex-col`}
+            >
+              {/* Dot */}
+              <div
+                className={`hidden lg:flex absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-r ${job.color} border-4 border-black`}
+              />
 
               {/* Card */}
-              <div className="bg-zinc-900/60 backdrop-blur-md rounded-2xl p-6 border border-zinc-800 hover:border-blue-500 transition-all duration-300 shadow-lg">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
-                  <div>
-                    <h3 className="text-2xl font-bold text-white">
-                      {job.company}
-                    </h3>
-                    <p className="text-blue-400 font-medium">
-                      {job.position}
-                    </p>
-                  </div>
-
-                  <span className="inline-flex items-center rounded-full bg-blue-500/10 text-blue-400 px-4 py-2 text-sm font-medium">
-                    {job.dates}
+              <div className="lg:w-[45%] w-full">
+                <div className="group p-8 rounded-3xl bg-zinc-900/50 backdrop-blur-xl border border-white/10 hover:border-cyan-500/50 transition-all duration-500 hover:-translate-y-2">
+                  
+                  <span
+                    className={`inline-block px-4 py-1 rounded-full text-sm mb-5 bg-gradient-to-r ${job.color}`}
+                  >
+                    {job.period}
                   </span>
+
+                  <h3 className="text-3xl font-bold mb-2">
+                    {job.company}
+                  </h3>
+
+                  <p className="text-cyan-400 mb-6 text-lg font-medium">
+                    {job.role}
+                  </p>
+
+                  <ul className="space-y-3">
+                    {job.responsibilities.map((item, idx) => (
+                      <li
+                        key={idx}
+                        className="flex gap-3 text-zinc-300"
+                      >
+                        <span className="text-cyan-400">▹</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex gap-3 mt-8 flex-wrap">
+                    <span className="px-3 py-1 rounded-full bg-white/5 text-sm">
+                      IT Support
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-white/5 text-sm">
+                      Service Desk
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-white/5 text-sm">
+                      Troubleshooting
+                    </span>
+                  </div>
                 </div>
-
-                <p className="text-zinc-400 leading-relaxed mb-6">
-                  {job.description}
-                </p>
-
-                <ul className="grid md:grid-cols-2 gap-3">
-                  {job.tasks.map((task, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-3 text-zinc-300"
-                    >
-                      <span className="text-blue-500 mt-1">✓</span>
-                      <span>{task}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
+
+              {/* Spacer */}
+              <div className="lg:w-[10%]" />
             </div>
           ))}
         </div>
