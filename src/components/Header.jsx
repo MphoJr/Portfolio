@@ -2,29 +2,29 @@ import { useEffect, useState } from "react";
 
 import {
   FaBars,
-  FaTimes,
+  FaXmark,
   FaDownload,
   FaGithub,
   FaLinkedin,
   FaArrowUpRightFromSquare,
 } from "react-icons/fa6";
 
+const navItems = [
+  { name: "Home", id: "hero" },
+  { name: "About", id: "about" },
+  { name: "Education", id: "education" },
+  { name: "Skills", id: "skills" },
+  { name: "Experience", id: "experience" },
+  { name: "Portfolio", id: "portfolio" },
+  { name: "Contact", id: "contact" },
+];
+
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
 
-  const navItems = [
-    { name: "Home", id: "hero" },
-    { name: "About", id: "about" },
-    { name: "Education", id: "education" },
-    { name: "Skills", id: "skills" },
-    { name: "Experience", id: "experience" },
-    { name: "Portfolio", id: "portfolio" },
-    { name: "Contact", id: "contact" },
-  ];
-
-  // Detect scroll position and active section
+  // Track scroll position and active section
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
@@ -36,9 +36,7 @@ export default function Header() {
       let currentSection = "hero";
 
       sections.forEach((section) => {
-        const sectionTop = section.offsetTop;
-
-        if (window.scrollY >= sectionTop - 150) {
+        if (window.scrollY >= section.offsetTop - 160) {
           currentSection = section.id;
         }
       });
@@ -57,7 +55,7 @@ export default function Header() {
     };
   }, []);
 
-  // Close mobile menu when screen becomes desktop size
+  // Close mobile navigation on desktop
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
@@ -72,7 +70,7 @@ export default function Header() {
     };
   }, []);
 
-  // Prevent scrolling when mobile menu is open
+  // Disable background scrolling when mobile menu is open
   useEffect(() => {
     if (!isOpen) return;
 
@@ -85,6 +83,7 @@ export default function Header() {
     };
   }, [isOpen]);
 
+  // Close mobile menu after selection
   const handleNavClick = (id) => {
     setActiveSection(id);
     setIsOpen(false);
@@ -94,24 +93,17 @@ export default function Header() {
     <>
       {/* NAVIGATION HEADER */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled ? "pt-3 px-3 sm:px-6" : "pt-5 px-3 sm:px-6"
+        className={`fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 transition-all duration-500 ${
+          scrolled ? "pt-3" : "pt-5"
         }`}
       >
         <nav
           aria-label="Main navigation"
-          className={`
-            relative max-w-7xl mx-auto
-            flex items-center justify-between
-            px-5 lg:px-7
-            transition-all duration-500
-            ${
-              scrolled
-                ? "py-3 bg-zinc-950/90 border border-cyan-500/20 shadow-2xl shadow-black/40 rounded-2xl"
-                : "py-4 bg-zinc-900/70 border border-white/10 rounded-3xl"
-            }
-            backdrop-blur-xl
-          `}
+          className={`relative max-w-7xl mx-auto flex items-center justify-between px-4 lg:px-6 backdrop-blur-xl border transition-all duration-500 ${
+            scrolled
+              ? "py-3 bg-zinc-950/95 border-cyan-500/20 shadow-2xl shadow-black/40 rounded-2xl"
+              : "py-4 bg-zinc-900/75 border-white/10 rounded-3xl"
+          }`}
         >
           {/* LOGO */}
           <a
@@ -119,7 +111,7 @@ export default function Header() {
             onClick={() => handleNavClick("hero")}
             className="group flex items-center gap-3 min-w-0"
           >
-            <div className="relative">
+            <div className="relative flex-shrink-0">
               <div className="absolute inset-0 bg-cyan-500/30 blur-xl rounded-xl opacity-0 group-hover:opacity-100 transition duration-300" />
 
               <div className="relative w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center shadow-lg">
@@ -150,17 +142,12 @@ export default function Header() {
                   <a
                     href={`#${item.id}`}
                     onClick={() => handleNavClick(item.id)}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`
-                      relative px-3 xl:px-4 py-2.5
-                      text-sm font-medium rounded-xl
-                      transition-all duration-300
-                      ${
-                        isActive
-                          ? "text-cyan-400 bg-cyan-500/10"
-                          : "text-zinc-300 hover:text-white hover:bg-white/5"
-                      }
-                    `}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`relative px-2 xl:px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-300 ${
+                      isActive
+                        ? "text-cyan-400 bg-cyan-500/10"
+                        : "text-zinc-300 hover:text-white hover:bg-white/5"
+                    }`}
                   >
                     {item.name}
 
@@ -174,31 +161,34 @@ export default function Header() {
           </ul>
 
           {/* DESKTOP RIGHT ACTIONS */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2">
+            {/* GitHub */}
             <a
               href="https://github.com/MphoJr"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="w-10 h-10 flex items-center justify-center rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition-all duration-300"
+              className="w-9 h-9 flex items-center justify-center rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition-all duration-300"
             >
               <FaGithub size={19} />
             </a>
 
+            {/* LinkedIn */}
             <a
               href="https://www.linkedin.com/in/mpho-tshawe-maudu-5a433a241"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className="w-10 h-10 flex items-center justify-center rounded-xl text-zinc-400 hover:text-cyan-400 hover:bg-white/10 transition-all duration-300"
+              className="w-9 h-9 flex items-center justify-center rounded-xl text-zinc-400 hover:text-cyan-400 hover:bg-white/10 transition-all duration-300"
             >
               <FaLinkedin size={19} />
             </a>
 
+            {/* CV Download */}
             <a
               href="/Mpho_Maudu_CV.pdf"
               download
-              className="group flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-semibold hover:from-cyan-400 hover:to-blue-500 transition-all duration-300 shadow-lg shadow-cyan-500/10"
+              className="group flex items-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-semibold hover:from-cyan-400 hover:to-blue-500 transition-all duration-300 shadow-lg shadow-cyan-500/10"
             >
               <FaDownload className="group-hover:-translate-y-0.5 transition-transform" />
               Download CV
@@ -207,6 +197,7 @@ export default function Header() {
 
           {/* MOBILE ACTIONS */}
           <div className="flex lg:hidden items-center gap-3">
+            {/* Mobile CV Button */}
             <a
               href="/Mpho_Maudu_CV.pdf"
               download
@@ -216,23 +207,29 @@ export default function Header() {
               <FaDownload />
             </a>
 
-            {/* HAMBURGER BUTTON */}
+            {/* Hamburger Button */}
             <button
               type="button"
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() => setIsOpen((prev) => !prev)}
               aria-label={
-                isOpen ? "Close navigation menu" : "Open navigation menu"
+                isOpen
+                  ? "Close navigation menu"
+                  : "Open navigation menu"
               }
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
               className="w-11 h-11 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all duration-300"
             >
-              {isOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
+              {isOpen ? (
+                <FaXmark size={20} />
+              ) : (
+                <FaBars size={20} />
+              )}
             </button>
           </div>
         </nav>
 
-        {/* MOBILE DROPDOWN */}
+        {/* MOBILE DROPDOWN MENU */}
         {isOpen && (
           <div
             id="mobile-navigation"
@@ -256,8 +253,8 @@ export default function Header() {
                 </span>
               </div>
 
-              {/* Mobile Links */}
-              <ul className="space-y-2 max-h-[55vh] overflow-y-auto">
+              {/* Navigation Links */}
+              <ul className="space-y-2 max-h-[50vh] overflow-y-auto">
                 {navItems.map((item, index) => {
                   const isActive = activeSection === item.id;
 
@@ -266,20 +263,17 @@ export default function Header() {
                       <a
                         href={`#${item.id}`}
                         onClick={() => handleNavClick(item.id)}
-                        aria-current={isActive ? "page" : undefined}
-                        className={`
-                          flex items-center justify-between
-                          px-4 py-3.5 rounded-xl
-                          font-medium transition-all duration-300
-                          ${
-                            isActive
-                              ? "bg-gradient-to-r from-cyan-500/15 to-blue-500/10 text-cyan-400 border border-cyan-500/20"
-                              : "text-zinc-300 hover:bg-white/5 hover:text-white border border-transparent"
-                          }
-                        `}
+                        aria-current={
+                          isActive ? "location" : undefined
+                        }
+                        className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-medium transition-all duration-300 ${
+                          isActive
+                            ? "bg-gradient-to-r from-cyan-500/15 to-blue-500/10 text-cyan-400 border border-cyan-500/20"
+                            : "text-zinc-300 hover:bg-white/5 hover:text-white border border-transparent"
+                        }`}
                       >
                         <div className="flex items-center gap-4">
-                          <span className="text-xs text-zinc-600 font-mono">
+                          <span className="text-xs text-zinc-500 font-mono">
                             {String(index + 1).padStart(2, "0")}
                           </span>
 
@@ -288,7 +282,9 @@ export default function Header() {
 
                         <FaArrowUpRightFromSquare
                           className={`text-xs ${
-                            isActive ? "text-cyan-400" : "text-zinc-600"
+                            isActive
+                              ? "text-cyan-400"
+                              : "text-zinc-600"
                           }`}
                         />
                       </a>
@@ -299,6 +295,7 @@ export default function Header() {
 
               {/* Mobile Footer */}
               <div className="mt-6 pt-5 border-t border-white/10">
+                {/* CV Download */}
                 <a
                   href="/Mpho_Maudu_CV.pdf"
                   download
