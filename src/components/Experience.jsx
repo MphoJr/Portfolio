@@ -17,7 +17,7 @@ export default function Experience({ id }) {
     {
       company: "Naume Tech",
       role: "Software Developer",
-      period: "2025 - Present",
+      period: "2025 - 2026",
       color: "from-purple-500 to-pink-500",
       responsibilities: [
         "Develop web applications using React, ASP.NET and Node.js.",
