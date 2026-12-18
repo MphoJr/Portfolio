@@ -37,10 +37,17 @@ export default function Contact({ id }) {
         }, 5000);
       })
       .catch((error) => {
-        console.error(error);
-        setLoading(false);
-        alert("Failed to send message.");
-      });
+  console.error("EmailJS Error Status:", error?.status);
+  console.error("EmailJS Error Message:", error?.text);
+  console.error("Complete Error:", error);
+
+  setLoading(false);
+
+  alert(
+    error?.text ||
+      "Failed to send your message. Please try again."
+  );
+});
   };
 
   return (
